@@ -17,6 +17,16 @@ const config = {
   async redirects() {
     return redirects;
   },
+  async rewrites() {
+    return [
+      { source: '/docs/:path*.mdx', destination: '/llms.mdx/docs/:path*/content.md' },
+      {
+        source: '/docs/:path*',
+        has: [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }],
+        destination: '/llms.mdx/docs/:path*/content.md',
+      },
+    ];
+  },
 };
 
 export default withMDX(config);

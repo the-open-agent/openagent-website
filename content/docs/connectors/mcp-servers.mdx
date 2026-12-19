@@ -72,6 +72,12 @@ If the tool isn't called when you expect it to be, check the tool description (s
 </Step>
 </Steps>
 
+## When Sync works but a tool needs authorization
+
+A successful **Sync** confirms that OpenAgent can list the server's tools. Some servers allow discovery before sign-in and require a token when a tool accesses workspace data. For example, [Cloudbrowser MCP](https://cloudbrowser.tv/docs/mcp) exposes its tool list publicly and requires the `browsers:read` scope to run `list_browsers`.
+
+If a tool returns an authorization error, check that the Server record has a valid **Token** for that endpoint and that it grants the scope required by the tool. Save the token in the Server record and retry with a read-only tool in the intended Store before enabling tools that change data.
+
 ## Writing good tool descriptions
 
 The model has no way to try a tool and see what happens. It relies entirely on the description to decide whether the tool is appropriate. Vague or generic descriptions lead to the wrong tool being called, the right tool not being called, or incorrect arguments being passed.
